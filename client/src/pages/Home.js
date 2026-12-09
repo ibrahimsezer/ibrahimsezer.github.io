@@ -10,6 +10,8 @@ import { ParticlesDemo } from '../components/basic-components/particles.tsx';
 import { AnimatedShinyText } from "../components/magicui/animated-shiny-text.tsx";
 import StarButton from '../components/basic-components/StarButton.jsx';
 import NavigationButton from '../components/basic-components/NavigationButton.jsx';
+import AboutPhotoCollage from '../components/basic-components/AboutPhotoCollage.jsx';
+import PingPongGame from '../components/basic-components/PingPongGame.jsx';
 //import {MarqueeDemo} from './components/basic-components/marquee-components.tsx'
 //import MediumButton from './components/basic-components/medium-button.jsx';
 
@@ -44,11 +46,11 @@ function Home() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="w-48 h-48 md:w-96 md:h-96 mx-auto mb-8 rounded-full overflow-hidden border-4 border-purple-500/30 shadow-lg shadow-purple-500/20 relative"
           >
-            <img src="images/image_profile.png" alt="Profile" />
+            <img src="images/image_profile.jpeg" alt="Profile" />
             <div className="absolute inset-0 bg-gradient-to-t from-blue-900/20 to-transparent" />
           </motion.div>
           <h1 className="text-5xl md:text-7xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-600">
-            Ibrahim Sezer
+            İbrahim Sezer
           </h1>
           {/* TypingAnimation*/}
           <TypingAnimation
@@ -63,7 +65,6 @@ function Home() {
             <SocialLink href="https://github.com/ibrahimsezer" icon={<FaGithub />} />
             <SocialLink href="https://www.linkedin.com/in/ibrahim-sezer" icon={<FaLinkedin />} />
             <SocialLink href="mailto:ibrahimsezer.ceng@gmail.com" icon={<FaEnvelope />} />
-            <SocialLink href="https://x.com/joulesezarwatt" icon={<SiX />} />
             <SocialLink href="https://medium.com/@ibrahimsezer" icon={<FaMedium />} />
             <SocialLink href="https://dev.to/ibrahimsezer" icon={<FaDev />} />
 
@@ -88,12 +89,20 @@ function Home() {
             I am a computer engineer with a passion for developing innovative ideas and products using generative artificial intelligence.
             I am currently working on TÜBİTAK projects involving deep learning and machine learning, and also developing mobile applications with Flutter. </p>
           <p className="mb-12">
-            As a YouTuber, I produce music and visual content using artificial intelligence, exploring the intersection of technology and creativity.
+            As a Creator, I produce visual content using artificial intelligence, exploring the intersection of technology and creativity.
           </p>
+
+          <AboutPhotoCollage />
 
           <div className="mt-12">
             <h3 className="text-2xl font-semibold mb-6 text-white">Work History ✒️</h3>
             <div className="space-y-8">
+              <WorkHistoryItem
+                company="Ministry of National Defense (MSB) Ankara"
+                position="Reserve Engineer Officer"
+                duration="1 Year"
+                description=" Served as a technical officer for the Turkish Armed Forces' internal secure instant messaging application. Provided technical guidance on operational workflows, diagnosed system and application errors, and led troubleshooting and issue resolution processes."
+              />
               <WorkHistoryItem
                 company="TUBITAK"
                 position="Project Research Assistant"
@@ -177,33 +186,26 @@ function Home() {
             skills={["PyTorch", "Regression", "Classification", "Data Analysis"]}
           />
         </div>
+        <PingPongGame />
       </Section>
 
       {/* Projects Section */}
       <Section id="projects" title="Featured Projects">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           <ProjectCard
+            title="Triumphus"
+            description="Local Music Player App Free for Everyone"
+            tags={["Flutter", "Generative AI", "Mobile App"]}
+            link="https://github.com/ibrahimsezer/triumphus-release/releases/download/v1.0.0/triumphus.apk"
+            image="https://github.com/ibrahimsezer/triumphus-release/blob/main/logo.png?raw=true"
+            className="h-48"
+          />
+          <ProjectCard
             title="Chess Warmup"
             description="A chess coordinates memorization app with blinding and timed modes to improve your chess skills."
             tags={["React", "Tailwindcss", "Node.js", "Chess", "Generative AI"]}
             link="https://chesswarmup.netlify.app/"
             image="images/projects/chesswarmup.webp"
-            className="h-48"
-          />
-          <ProjectCard
-            title="Bursa Sıhhi Tesisat"
-            description="A professional website for a plumbing company, showcasing services and contact information."
-            tags={["React", "Node.js", "Tailwindcss", "Generative AI"]}
-            link="https://bursasıhhitesisat.com"
-            image="images/projects/bursatesisat.webp"
-            className="h-48"
-          />
-          <ProjectCard
-            title="Ezan Vakti"
-            description="A professional website for a prayer time application, showcasing features and contact information."
-            tags={["React", "Next.js", "Tailwindcss", "Generative AI"]}
-            link="https://ezannamaz.netlify.app"
-            image="images/projects/ezannamaz.webp"
             className="h-48"
           />
           <ProjectCard
@@ -215,19 +217,28 @@ function Home() {
             className="h-48"
           />
           <ProjectCard
+            title="File Transfer"
+            description="A file transfer application that allows users to share files using single-use codes. Built with React, Node.js, and Express. (Cursor ai was used)"
+            tags={["React", "Node.js", "Express", "Tailwindcss", "Cursor AI"]}
+            link="https://file-tranfer-web-interface.onrender.com/"
+            image="images/projects/filetransfer.webp"
+            className="h-48"
+          />
+          <ProjectCard
+            title="Ezan Vakti"
+            description="A professional website for a prayer time application, showcasing features and contact information."
+            tags={["React", "Next.js", "Tailwindcss", "Generative AI"]}
+            link="https://ezannamaz.netlify.app"
+            image="images/projects/ezannamaz.webp"
+            className="h-48"
+          />
+
+          <ProjectCard
             title="Sezar Bot"
             description="Multipurpose Discord bot with Music, Chat and Tools."
             tags={["Python", "Wispbyte Server", "Docker", "Token/API", "SQLite"]}
             link="https://discord.com/oauth2/authorize?client_id=1369772830937317437"
             image="images/projects/discordbot.webp"
-            className="h-48"
-          />
-          <ProjectCard
-            title="Finavix"
-            description="Personal Finance Manager App (Coming soon to PlayStore)"
-            tags={["Flutter", "Riverpod", "Firebase", "MVVM", "Authorization", "Cursor AI"]}
-            link="#"
-            image="images/projects/finavix.webp"
             className="h-48"
           />
           <ProjectCard
@@ -238,14 +249,7 @@ function Home() {
             image="images/projects/seezme.webp"
             className="h-48"
           />
-          <ProjectCard
-            title="File Transfer"
-            description="A file transfer application that allows users to share files using single-use codes. Built with React, Node.js, and Express. (Cursor ai was used)"
-            tags={["React", "Node.js", "Express", "Tailwindcss", "Cursor AI"]}
-            link="https://file-tranfer-web-interface.onrender.com/"
-            image="images/projects/filetransfer.webp"
-            className="h-48"
-          />
+
 
         </div>
       </Section>
