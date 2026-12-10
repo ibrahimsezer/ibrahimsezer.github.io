@@ -194,10 +194,35 @@ function Home() {
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           <ProjectCard
             title="Triumphus"
-            description="Local Music Player App Free for Everyone"
-            tags={["Flutter", "Generative AI", "Mobile App"]}
+            description="Ad-free, privacy-first offline music player for Android featuring a Glassmorphism UI, 5-band equalizer, synced LRC lyrics, Scoped Storage ID3 tag editor, and M3U playlist support."
+            tags={[
+              "Flutter",
+              "Dart",
+              "Kotlin",
+              "SQLite",
+              "Android MediaStore",
+              "Audio Service",
+              "Glassmorphism UI",
+            ]}
             link="https://github.com/ibrahimsezer/triumphus-release/releases/download/v1.0.0/triumphus.apk"
             image="https://github.com/ibrahimsezer/triumphus-release/blob/main/logo.png?raw=true"
+            className="h-48"
+          />
+          <ProjectCard
+            title="Secure File Transfer"
+            description="A zero-knowledge, end-to-end encrypted (AES-256-GCM) file transfer platform with atomic single-use 12-character vault keys, optional 2FA passphrases, secure disk wiping, an animated basketball hoop dropzone, and multi-language support."
+            tags={[
+              "React",
+              "Node.js",
+              "Express",
+              "Tailwind CSS",
+              "Web Crypto API",
+              "AES-256-GCM",
+              "Zero-Knowledge",
+              "i18next",
+            ]}
+            link="https://file-tranfer-web-interface.onrender.com/"
+            image="images/projects/filetransfer.webp"
             className="h-48"
           />
           <ProjectCard
@@ -214,14 +239,6 @@ function Home() {
             tags={["Python", "Github Pages", "Github Actions", "Steam Web API"]}
             link="https://ibrahimsezer.github.io/cs2-leaderboard/"
             image="images/projects/cs2leaderboard.webp"
-            className="h-48"
-          />
-          <ProjectCard
-            title="File Transfer"
-            description="A file transfer application that allows users to share files using single-use codes. Built with React, Node.js, and Express. (Cursor ai was used)"
-            tags={["React", "Node.js", "Express", "Tailwindcss", "Cursor AI"]}
-            link="https://file-tranfer-web-interface.onrender.com/"
-            image="images/projects/filetransfer.webp"
             className="h-48"
           />
           <ProjectCard

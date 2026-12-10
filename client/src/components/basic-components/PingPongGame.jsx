@@ -1,17 +1,27 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-const PADDLE_WIDTH = 110;
 const PADDLE_HEIGHT = 8;
-const PADDLE_MARGIN = 14;
+const PADDLE_MARGIN = 16;
 const BALL_RADIUS = 6;
-const BASE_BALL_SPEED = 5.4;
-const MAX_BALL_SPEED = 11.5;
+
+const drawRoundedRect = (ctx, x, y, w, h, r) => {
+  const radius = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + w, y, x + w, y + h, radius);
+  ctx.arcTo(x + w, y + h, x, y + h, radius);
+  ctx.arcTo(x, y + h, x, y, radius);
+  ctx.arcTo(x, y, x + w, y, radius);
+  ctx.closePath();
+};
 
 const PingPongGame = () => {
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
   const isActiveRef = useRef(false);
+  const isTouchActiveRef = useRef(false);
   const animationFrameRef = useRef(null);
+  const lastTimeRef = useRef(null);
 
   const [isActive, setIsActive] = useState(false);
   const [score, setScore] = useState({ player: 0, bot: 0 });
@@ -19,13 +29,16 @@ const PingPongGame = () => {
   const gameRef = useRef({
     width: 960,
     height: 220,
-    playerX: 480 - PADDLE_WIDTH / 2,
-    botX: 480 - PADDLE_WIDTH / 2,
+    paddleWidth: 110,
+    baseSpeed: 5.4,
+    maxSpeed: 11.5,
+    playerX: 425,
+    botX: 425,
     ballX: 480,
     ballY: 110,
     vx: 3.4,
     vy: 4.2,
-    speed: BASE_BALL_SPEED,
+    speed: 5.4,
     trail: [],
     initialized: false,
   });
@@ -34,8 +47,8 @@ const PingPongGame = () => {
     const g = gameRef.current;
     g.ballX = g.width / 2;
     g.ballY = g.height / 2;
-    g.speed = BASE_BALL_SPEED;
-    const angle = (Math.random() * 0.8 - 0.4); // -0.4 to +0.4 rad
+    g.speed = g.baseSpeed;
+    const angle = Math.random() * 0.8 - 0.4; // -0.4 to +0.4 rad
     g.vx = Math.sin(angle) * g.speed;
     g.vy = Math.cos(angle) * g.speed * direction;
     g.trail = [];
@@ -44,7 +57,6 @@ const PingPongGame = () => {
   // Predicts where the ball will reach the top paddle (including left/right wall bounces)
   const predictBotTargetX = (g) => {
     if (g.vy >= 0) {
-      // Ball moving away from bot: gently drift toward center while loosely tracking ball
       return g.width * 0.5 * 0.65 + g.ballX * 0.35;
     }
 
@@ -52,14 +64,13 @@ const PingPongGame = () => {
     const timeToReach = (targetY - g.ballY) / g.vy;
     if (timeToReach <= 0) return g.ballX;
 
-    let predictedX = g.ballX + g.vx * timeToReach;
+    const predictedX = g.ballX + g.vx * timeToReach;
     const minX = BALL_RADIUS;
     const maxX = g.width - BALL_RADIUS;
     const span = maxX - minX;
 
     if (span <= 0) return g.width / 2;
 
-    // Reflect across left/right boundaries
     let relative = predictedX - minX;
     const period = span * 2;
     relative = ((relative % period) + period) % period;
@@ -67,6 +78,15 @@ const PingPongGame = () => {
       relative = period - relative;
     }
     return minX + relative;
+  };
+
+  const updatePlayerPaddle = (clientX) => {
+    const container = containerRef.current;
+    if (!container) return;
+    const rect = container.getBoundingClientRect();
+    const x = clientX - rect.left;
+    const g = gameRef.current;
+    g.playerX = Math.max(0, Math.min(g.width - g.paddleWidth, x - g.paddleWidth / 2));
   };
 
   useEffect(() => {
@@ -78,9 +98,10 @@ const PingPongGame = () => {
 
     const updateSize = () => {
       const rect = container.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
-      const width = Math.max(300, Math.floor(rect.width));
-      const height = 220;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const width = Math.max(260, Math.floor(rect.width));
+      const isMobile = width < 640;
+      const height = Math.floor(rect.height) || (isMobile ? 280 : 220);
 
       canvas.width = width * dpr;
       canvas.height = height * dpr;
@@ -91,27 +112,72 @@ const PingPongGame = () => {
       const g = gameRef.current;
       g.width = width;
       g.height = height;
+      g.paddleWidth = isMobile
+        ? Math.min(96, Math.max(72, Math.floor(width * 0.25)))
+        : 110;
+      g.baseSpeed = isMobile ? 4.6 : 5.4;
+      g.maxSpeed = isMobile ? 9.5 : 11.5;
 
       if (!g.initialized) {
-        g.playerX = width / 2 - PADDLE_WIDTH / 2;
-        g.botX = width / 2 - PADDLE_WIDTH / 2;
+        g.playerX = width / 2 - g.paddleWidth / 2;
+        g.botX = width / 2 - g.paddleWidth / 2;
         resetBall(1);
         g.initialized = true;
       } else {
-        g.playerX = Math.max(0, Math.min(width - PADDLE_WIDTH, g.playerX));
-        g.botX = Math.max(0, Math.min(width - PADDLE_WIDTH, g.botX));
+        g.playerX = Math.max(0, Math.min(width - g.paddleWidth, g.playerX));
+        g.botX = Math.max(0, Math.min(width - g.paddleWidth, g.botX));
         g.ballX = Math.max(BALL_RADIUS, Math.min(width - BALL_RADIUS, g.ballX));
+        g.ballY = Math.max(BALL_RADIUS, Math.min(height - BALL_RADIUS, g.ballY));
       }
     };
 
     updateSize();
     window.addEventListener('resize', updateSize);
 
+    // Non-passive touch listeners so mobile browsers do NOT scroll the page while playing
+    const onNativeTouchStart = (e) => {
+      if (e.cancelable) e.preventDefault();
+      isTouchActiveRef.current = true;
+      isActiveRef.current = true;
+      lastTimeRef.current = null;
+      setIsActive(true);
+      if (e.touches[0]) {
+        updatePlayerPaddle(e.touches[0].clientX);
+      }
+    };
+
+    const onNativeTouchMove = (e) => {
+      if (e.cancelable) e.preventDefault();
+      if (!isActiveRef.current) {
+        isActiveRef.current = true;
+        lastTimeRef.current = null;
+        setIsActive(true);
+      }
+      if (e.touches[0]) {
+        updatePlayerPaddle(e.touches[0].clientX);
+      }
+    };
+
+    const onNativeTouchEnd = (e) => {
+      if (e.touches.length === 0) {
+        isActiveRef.current = false;
+        setIsActive(false);
+        // Keep touch guard briefly so synthetic mouse events don't re-trigger play
+        setTimeout(() => {
+          isTouchActiveRef.current = false;
+        }, 300);
+      }
+    };
+
+    container.addEventListener('touchstart', onNativeTouchStart, { passive: false });
+    container.addEventListener('touchmove', onNativeTouchMove, { passive: false });
+    container.addEventListener('touchend', onNativeTouchEnd, { passive: true });
+    container.addEventListener('touchcancel', onNativeTouchEnd, { passive: true });
+
     const draw = () => {
       const g = gameRef.current;
-      const { width, height } = g;
+      const { width, height, paddleWidth } = g;
 
-      // Clear background
       ctx.clearRect(0, 0, width, height);
 
       // Subtle center dashed line
@@ -141,8 +207,7 @@ const PingPongGame = () => {
       ctx.shadowColor = 'rgba(244, 63, 94, 0.65)';
       ctx.shadowBlur = 12;
       ctx.fillStyle = '#fb7185';
-      ctx.beginPath();
-      ctx.roundRect(g.botX, PADDLE_MARGIN, PADDLE_WIDTH, PADDLE_HEIGHT, 4);
+      drawRoundedRect(ctx, g.botX, PADDLE_MARGIN, paddleWidth, PADDLE_HEIGHT, 4);
       ctx.fill();
       ctx.restore();
 
@@ -151,11 +216,11 @@ const PingPongGame = () => {
       ctx.shadowColor = 'rgba(56, 189, 248, 0.7)';
       ctx.shadowBlur = 12;
       ctx.fillStyle = '#38bdf8';
-      ctx.beginPath();
-      ctx.roundRect(
+      drawRoundedRect(
+        ctx,
         g.playerX,
         height - PADDLE_MARGIN - PADDLE_HEIGHT,
-        PADDLE_WIDTH,
+        paddleWidth,
         PADDLE_HEIGHT,
         4
       );
@@ -173,17 +238,22 @@ const PingPongGame = () => {
       ctx.restore();
     };
 
-    const step = () => {
+    const step = (timestamp) => {
       const g = gameRef.current;
 
       if (isActiveRef.current) {
+        // Normalize frame delta to 60fps so 120Hz mobile screens run at the same speed
+        const rawDt = lastTimeRef.current ? timestamp - lastTimeRef.current : 16.667;
+        const dtScale = Math.min(rawDt, 32) / 16.667;
+        lastTimeRef.current = timestamp;
+
         // Save trail
         g.trail.push({ x: g.ballX, y: g.ballY });
         if (g.trail.length > 8) g.trail.shift();
 
         // Move ball
-        g.ballX += g.vx;
-        g.ballY += g.vy;
+        g.ballX += g.vx * dtScale;
+        g.ballY += g.vy * dtScale;
 
         // Left / Right wall bounce
         if (g.ballX - BALL_RADIUS <= 0) {
@@ -196,14 +266,13 @@ const PingPongGame = () => {
 
         // Tough Bot AI movement
         const targetX = predictBotTargetX(g);
-        const botCenter = g.botX + PADDLE_WIDTH / 2;
+        const botCenter = g.botX + g.paddleWidth / 2;
         const diff = targetX - botCenter;
-        // Very fast, accurate bot (leaves only a tiny window on extreme speed/angles)
-        const maxBotSpeed = g.vy < 0 ? 11.2 : 5.5;
+        const maxBotSpeed = (g.vy < 0 ? 11.2 : 5.5) * dtScale;
         if (Math.abs(diff) > 1.5) {
-          g.botX += Math.sign(diff) * Math.min(Math.abs(diff) * 0.38, maxBotSpeed);
+          g.botX += Math.sign(diff) * Math.min(Math.abs(diff) * 0.38 * dtScale, maxBotSpeed);
         }
-        g.botX = Math.max(0, Math.min(g.width - PADDLE_WIDTH, g.botX));
+        g.botX = Math.max(0, Math.min(g.width - g.paddleWidth, g.botX));
 
         // Top Paddle (Bot) collision
         const botBottom = PADDLE_MARGIN + PADDLE_HEIGHT;
@@ -212,11 +281,11 @@ const PingPongGame = () => {
           g.ballY - BALL_RADIUS <= botBottom &&
           g.ballY + BALL_RADIUS >= PADDLE_MARGIN &&
           g.ballX + BALL_RADIUS >= g.botX &&
-          g.ballX - BALL_RADIUS <= g.botX + PADDLE_WIDTH
+          g.ballX - BALL_RADIUS <= g.botX + g.paddleWidth
         ) {
           g.ballY = botBottom + BALL_RADIUS;
-          const hitPos = (g.ballX - (g.botX + PADDLE_WIDTH / 2)) / (PADDLE_WIDTH / 2);
-          g.speed = Math.min(MAX_BALL_SPEED, g.speed + 0.35);
+          const hitPos = (g.ballX - (g.botX + g.paddleWidth / 2)) / (g.paddleWidth / 2);
+          g.speed = Math.min(g.maxSpeed, g.speed + 0.35);
           const bounceAngle = hitPos * (Math.PI / 3);
           g.vx = Math.sin(bounceAngle) * g.speed;
           g.vy = Math.abs(Math.cos(bounceAngle) * g.speed);
@@ -229,11 +298,11 @@ const PingPongGame = () => {
           g.ballY + BALL_RADIUS >= playerTop &&
           g.ballY - BALL_RADIUS <= playerTop + PADDLE_HEIGHT &&
           g.ballX + BALL_RADIUS >= g.playerX &&
-          g.ballX - BALL_RADIUS <= g.playerX + PADDLE_WIDTH
+          g.ballX - BALL_RADIUS <= g.playerX + g.paddleWidth
         ) {
           g.ballY = playerTop - BALL_RADIUS;
-          const hitPos = (g.ballX - (g.playerX + PADDLE_WIDTH / 2)) / (PADDLE_WIDTH / 2);
-          g.speed = Math.min(MAX_BALL_SPEED, g.speed + 0.35);
+          const hitPos = (g.ballX - (g.playerX + g.paddleWidth / 2)) / (g.paddleWidth / 2);
+          g.speed = Math.min(g.maxSpeed, g.speed + 0.35);
           const bounceAngle = hitPos * (Math.PI / 3);
           g.vx = Math.sin(bounceAngle) * g.speed;
           g.vy = -Math.abs(Math.cos(bounceAngle) * g.speed);
@@ -247,6 +316,8 @@ const PingPongGame = () => {
           setScore((prev) => ({ ...prev, bot: prev.bot + 1 }));
           resetBall(-1);
         }
+      } else {
+        lastTimeRef.current = null;
       }
 
       draw();
@@ -257,51 +328,36 @@ const PingPongGame = () => {
 
     return () => {
       window.removeEventListener('resize', updateSize);
+      container.removeEventListener('touchstart', onNativeTouchStart);
+      container.removeEventListener('touchmove', onNativeTouchMove);
+      container.removeEventListener('touchend', onNativeTouchEnd);
+      container.removeEventListener('touchcancel', onNativeTouchEnd);
       if (animationFrameRef.current) {
         cancelAnimationFrame(animationFrameRef.current);
       }
     };
   }, []);
 
-  const updatePlayerPaddle = (clientX) => {
-    const container = containerRef.current;
-    if (!container) return;
-    const rect = container.getBoundingClientRect();
-    const x = clientX - rect.left;
-    const g = gameRef.current;
-    g.playerX = Math.max(0, Math.min(g.width - PADDLE_WIDTH, x - PADDLE_WIDTH / 2));
-  };
-
   const handleMouseEnter = (e) => {
+    if (isTouchActiveRef.current) return;
     isActiveRef.current = true;
+    lastTimeRef.current = null;
     setIsActive(true);
     updatePlayerPaddle(e.clientX);
   };
 
   const handleMouseMove = (e) => {
+    if (isTouchActiveRef.current) return;
     if (!isActiveRef.current) {
       isActiveRef.current = true;
+      lastTimeRef.current = null;
       setIsActive(true);
     }
     updatePlayerPaddle(e.clientX);
   };
 
   const handleMouseLeave = () => {
-    isActiveRef.current = false;
-    setIsActive(false);
-  };
-
-  const handleTouchStart = (e) => {
-    isActiveRef.current = true;
-    setIsActive(true);
-    if (e.touches[0]) updatePlayerPaddle(e.touches[0].clientX);
-  };
-
-  const handleTouchMove = (e) => {
-    if (e.touches[0]) updatePlayerPaddle(e.touches[0].clientX);
-  };
-
-  const handleTouchEnd = () => {
+    if (isTouchActiveRef.current) return;
     isActiveRef.current = false;
     setIsActive(false);
   };
@@ -313,19 +369,21 @@ const PingPongGame = () => {
         onMouseEnter={handleMouseEnter}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
-        className={`relative w-full h-[220px] rounded-xl overflow-hidden bg-gray-950/70 border transition-colors duration-300 select-none cursor-crosshair ${
+        style={{
+          touchAction: 'none',
+          WebkitUserSelect: 'none',
+          WebkitTouchCallout: 'none',
+        }}
+        className={`relative w-full h-[290px] sm:h-[220px] rounded-xl overflow-hidden bg-gray-950/70 border transition-colors duration-300 select-none touch-none overscroll-none cursor-crosshair ${
           isActive
             ? 'border-purple-500/60 shadow-lg shadow-purple-500/15'
             : 'border-gray-700/80'
         }`}
       >
-        <canvas ref={canvasRef} className="block w-full h-full" />
+        <canvas ref={canvasRef} className="block w-full h-full touch-none" />
 
         {/* Sağ Üst Köşe Skor Tablosu */}
-        <div className="absolute top-3 right-3 z-10 flex items-center gap-2.5 px-3 py-1 rounded-lg bg-gray-900/80 border border-white/10 backdrop-blur-sm text-xs font-mono pointer-events-none">
+        <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 z-10 flex items-center gap-2 sm:gap-2.5 px-2.5 sm:px-3 py-1 rounded-lg bg-gray-900/80 border border-white/10 backdrop-blur-sm text-[11px] sm:text-xs font-mono pointer-events-none">
           <span className="text-rose-400 font-semibold">AI {score.bot}</span>
           <span className="text-gray-500">:</span>
           <span className="text-sky-400 font-semibold">YOU {score.player}</span>
@@ -333,9 +391,14 @@ const PingPongGame = () => {
 
         {/* Oyun Duraklatıldığında Gösterilen Hafif Bilgi */}
         {!isActive && (
-          <div className="absolute inset-0 flex items-center justify-center bg-gray-950/35 backdrop-blur-[1px] pointer-events-none transition-opacity duration-300">
-            <span className="px-4 py-1.5 rounded-full bg-gray-900/85 border border-white/10 text-xs sm:text-sm text-gray-300 tracking-wide">
-              To play, move the mouse over the area
+          <div className="absolute inset-0 flex items-center justify-center px-4 bg-gray-950/35 backdrop-blur-[1px] pointer-events-none transition-opacity duration-300">
+            <span className="px-4 py-1.5 rounded-full bg-gray-900/85 border border-white/10 text-xs sm:text-sm text-gray-300 tracking-wide text-center">
+              <span className="hidden sm:inline">
+                To play, move the mouse over the area
+              </span>
+              <span className="sm:hidden">
+                Touch &amp; drag here to play
+              </span>
             </span>
           </div>
         )}
