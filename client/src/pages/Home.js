@@ -17,7 +17,6 @@ import { AnimatedShinyText } from "../components/magicui/animated-shiny-text.tsx
 import StarButton from '../components/basic-components/StarButton.jsx';
 import NavigationButton from '../components/basic-components/NavigationButton.jsx';
 import AboutPhotoCollage from '../components/basic-components/AboutPhotoCollage.jsx';
-import PingPongGame from '../components/basic-components/PingPongGame.jsx';
 import PublicationCard from '../components/basic-components/PublicationCard.jsx';
 import ContactSection from '../components/basic-components/ContactSection.jsx';
 
@@ -207,7 +206,6 @@ function Home() {
             skills={["PyTorch", "Regression", "Classification", "Data Analysis"]}
           />
         </div>
-        <PingPongGame />
       </Section>
 
       {/* Projects Section */}
@@ -335,7 +333,7 @@ function Home() {
       {/* Contact Section */}
       <Section id="contact" title="Get In Touch">
         <ContactSection />
-      </Section>
+      </Section>       
       <ParticlesDemo />
       {/* Navigation */}
       <div className="fixed bottom-4 sm:bottom-6 left-3 right-3 md:left-1/2 md:-translate-x-1/2 md:right-auto z-50">
