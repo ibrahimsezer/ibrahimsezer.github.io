@@ -1,7 +1,6 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FaGithub, FaLinkedin, FaEnvelope, FaMedium, FaDev } from 'react-icons/fa';
-import { SiDotnet, SiTensorflow, SiPytorch, SiX, SiFlutter, } from 'react-icons/si';
+import { SiDotnet, SiTensorflow, SiPytorch, SiFlutter, } from 'react-icons/si';
 import { useInView } from 'react-intersection-observer';
 import { motion } from 'framer-motion';
 import { Link } from 'react-scroll';
@@ -12,6 +11,7 @@ import StarButton from '../components/basic-components/StarButton.jsx';
 import NavigationButton from '../components/basic-components/NavigationButton.jsx';
 import AboutPhotoCollage from '../components/basic-components/AboutPhotoCollage.jsx';
 import PingPongGame from '../components/basic-components/PingPongGame.jsx';
+import PublicationCard from '../components/basic-components/PublicationCard.jsx';
 //import {MarqueeDemo} from './components/basic-components/marquee-components.tsx'
 //import MediumButton from './components/basic-components/medium-button.jsx';
 
@@ -176,7 +176,7 @@ function Home() {
             title="Deep Learning"
             description="Neural networks and deep learning applications"
             color="orange"
-            skills={["TensorFlow", "Neural Networks", "Computer Vision", "MATLAB"]}
+            skills={["LSTM", "Neural Networks", "AR-MA", "Wawelet", "MATLAB"]}
           />
           <ToolCard
             icon={<SiPytorch className="w-12 h-12" />}
@@ -279,6 +279,35 @@ function Home() {
             link="https://github.com/ibrahimsezer/Seezme"
             image="images/projects/seezme.webp"
             className="h-48"
+          />
+        </div>
+      </Section>
+
+      {/* Publications Section */}
+      <Section id="publications" title="Publications">
+        <div className="max-w-5xl mx-auto space-y-6">
+          <PublicationCard
+            venue="Journal of Computers and Computational Science (JOCACS)"
+            venueLink="https://www.jocacs.com/ojs/index.php/ccs/article/view/2/1"
+            title="EARTHQUAKE PREDICTION WITH MACHINE LEARNING ALGORITHMS USING TIME-DEPENDENT GLOBAL NAVIGATION SATELLITE SYSTEMS DATA"
+            paragraphs={[
+              "Development of machine learning and deep learning models for earthquake prediction using time-series data from GNSS stations.",
+              "As a result of big data processing and feature engineering in the MATLAB environment, accuracy rates of 90%–99+% were achieved in classification models, and an RMSE of 0.04405 and an MAE of 0.037644 were achieved in the LSTM model.",
+            ]}
+            metrics={[
+              { label: "Classification Accuracy", value: "90% – 99+%" },
+              { label: "LSTM RMSE", value: "0.04405" },
+              { label: "LSTM MAE", value: "0.037644" },
+            ]}
+            tags={[
+              "Machine Learning",
+              "Deep Learning",
+              "LSTM",
+              "GNSS Time-Series",
+              "MATLAB",
+              "Feature Engineering",
+            ]}
+            link="https://www.jocacs.com/ojs/index.php/ccs/article/view/2/1"
           />
         </div>
       </Section>
