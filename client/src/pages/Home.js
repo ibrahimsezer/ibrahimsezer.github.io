@@ -50,7 +50,7 @@ function Home() {
             <div className="absolute inset-0 bg-gradient-to-t from-blue-900/20 to-transparent" />
           </motion.div>
           <h1 className="text-5xl md:text-7xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-600">
-            İbrahim Sezer
+            İbrahim SEZER
           </h1>
           {/* TypingAnimation*/}
           <TypingAnimation
@@ -193,19 +193,19 @@ function Home() {
       <Section id="projects" title="Featured Projects">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           <ProjectCard
-            title="Triumphus"
-            description="Ad-free, privacy-first offline music player for Android featuring a Glassmorphism UI, 5-band equalizer, synced LRC lyrics, Scoped Storage ID3 tag editor, and M3U playlist support."
+            title="Root Word (Kök Bulmaca)"
+            description="A Turkish crossword puzzle that starts with a single root word and branches out endlessly—a race against time to find words."
             tags={[
               "Flutter",
               "Dart",
-              "Kotlin",
               "SQLite",
-              "Android MediaStore",
-              "Audio Service",
-              "Glassmorphism UI",
+              "Gemini Neon",
+              "Web",
+              "Desktop",
+              "Mobile (Playstore Closed Beta)"
             ]}
-            link="https://github.com/ibrahimsezer/triumphus-release/releases/download/v1.0.0/triumphus.apk"
-            image="https://github.com/ibrahimsezer/triumphus-release/blob/main/logo.png?raw=true"
+            link="https://ibrahimsezer.github.io/kok-bulmaca-web/index.html"
+            image="https://raw.githubusercontent.com/ibrahimsezer/kok-bulmaca-web/refs/heads/main/showcase/icon_512x512.png"
             className="h-48"
           />
           <ProjectCard
@@ -219,7 +219,6 @@ function Home() {
               "Web Crypto API",
               "AES-256-GCM",
               "Zero-Knowledge",
-              "i18next",
             ]}
             link="https://file-tranfer-web-interface.onrender.com/"
             image="images/projects/filetransfer.webp"
@@ -242,6 +241,22 @@ function Home() {
             className="h-48"
           />
           <ProjectCard
+            title="Triumphus"
+            description="Ad-free, privacy-first offline music player for Android featuring a Glassmorphism UI, 5-band equalizer, synced LRC lyrics, Scoped Storage ID3 tag editor, and M3U playlist support."
+            tags={[
+              "Flutter",
+              "Dart",
+              "Kotlin",
+              "SQLite",
+              "Android MediaStore",
+              "Audio Service",
+              "Glassmorphism UI",
+            ]}
+            link="https://github.com/ibrahimsezer/triumphus-release/releases/download/v1.0.0/triumphus.apk"
+            image="https://github.com/ibrahimsezer/triumphus-release/blob/main/logo.png?raw=true"
+            className="h-48"
+          />
+          <ProjectCard
             title="Ezan Vakti"
             description="A professional website for a prayer time application, showcasing features and contact information."
             tags={["React", "Next.js", "Tailwindcss", "Generative AI"]}
@@ -249,7 +264,6 @@ function Home() {
             image="images/projects/ezannamaz.webp"
             className="h-48"
           />
-
           <ProjectCard
             title="Sezar Bot"
             description="Multipurpose Discord bot with Music, Chat and Tools."
@@ -266,8 +280,6 @@ function Home() {
             image="images/projects/seezme.webp"
             className="h-48"
           />
-
-
         </div>
       </Section>
       {/* Medium Articles Section */}
