@@ -8,6 +8,8 @@ import CategoryFilter from '../components/basic-components/CategoryFilter.jsx';
 import FeaturedCard from '../components/basic-components/FeaturedCard.jsx';
 import { scriptDetails } from '../lib/const.js';
 
+const allSnippets = Object.values(scriptDetails);
+
 function Blog() {
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState('');
@@ -17,9 +19,6 @@ function Blog() {
     navigate('/');
   };
 
-  // Use scriptDetails as array
-  const allSnippets = Object.values(scriptDetails);
-
   const filteredSnippets = useMemo(() => {
     return allSnippets.filter(snippet => {
       const matchesSearch =
@@ -28,7 +27,7 @@ function Blog() {
       const matchesCategory = activeCategory === 'all' || snippet.category === activeCategory;
       return matchesSearch && matchesCategory;
     });
-  }, [searchTerm, activeCategory, allSnippets]);
+  }, [searchTerm, activeCategory]);
 
   const featuredSnippets = filteredSnippets.filter(snippet => snippet.isFeatured);
   const regularSnippets = filteredSnippets.filter(snippet => !snippet.isFeatured);

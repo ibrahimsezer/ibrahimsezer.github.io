@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 
 const CustomCursor = () => {
     const cursorRef = useRef(null);
+    const isVisibleRef = useRef(false);
     const [isHovering, setIsHovering] = useState(false);
     const [isVisible, setIsVisible] = useState(false);
     const timeoutRef = useRef(null);
@@ -17,11 +18,15 @@ const CustomCursor = () => {
         if (!cursor) return;
 
         const onMouseMove = (e) => {
-            if (!isVisible) setIsVisible(true);
+            if (!isVisibleRef.current) {
+                isVisibleRef.current = true;
+                setIsVisible(true);
+            }
             cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
 
             if (timeoutRef.current) clearTimeout(timeoutRef.current);
             timeoutRef.current = setTimeout(() => {
+                isVisibleRef.current = false;
                 setIsVisible(false);
             }, 3000);
         };
@@ -36,23 +41,29 @@ const CustomCursor = () => {
             setIsHovering(false);
         };
 
-        window.addEventListener('mousemove', onMouseMove);
-        window.addEventListener('mouseover', handleMouseOver);
-        window.addEventListener('mouseout', handleMouseOut);
-        document.addEventListener('mouseleave', () => setIsVisible(false));
+        const handleMouseLeave = () => {
+            isVisibleRef.current = false;
+            setIsVisible(false);
+        };
+
+        window.addEventListener('mousemove', onMouseMove, { passive: true });
+        window.addEventListener('mouseover', handleMouseOver, { passive: true });
+        window.addEventListener('mouseout', handleMouseOut, { passive: true });
+        document.addEventListener('mouseleave', handleMouseLeave);
 
         return () => {
             window.removeEventListener('mousemove', onMouseMove);
             window.removeEventListener('mouseover', handleMouseOver);
             window.removeEventListener('mouseout', handleMouseOut);
-            document.removeEventListener('mouseleave', () => setIsVisible(false));
+            document.removeEventListener('mouseleave', handleMouseLeave);
             if (timeoutRef.current) clearTimeout(timeoutRef.current);
         };
-    }, [isVisible]);
+    }, []);
 
     return (
         <div
             ref={cursorRef}
+            aria-hidden="true"
             /* hidden lg:block: 1024px altındaki cihazlarda (tabletler dahil) gizler */
             className={`fixed top-0 left-0 pointer-events-none z-[9999] will-change-transform hidden lg:block transition-opacity duration-500 ${isVisible ? 'opacity-100' : 'opacity-0'}`}
         >

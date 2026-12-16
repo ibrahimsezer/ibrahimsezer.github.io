@@ -1,9 +1,16 @@
 import { useNavigate } from 'react-router-dom';
-import { FaGithub, FaLinkedin, FaEnvelope, FaMedium, FaDev } from 'react-icons/fa';
-import { SiDotnet, SiTensorflow, SiPytorch, SiFlutter, } from 'react-icons/si';
+import {
+  FaGithub,
+  FaLinkedin,
+  FaEnvelope,
+  FaMedium,
+  FaDev,
+  FaFilePdf,
+  FaExternalLinkAlt,
+} from 'react-icons/fa';
+import { SiDotnet, SiTensorflow, SiPytorch, SiFlutter } from 'react-icons/si';
 import { useInView } from 'react-intersection-observer';
 import { motion } from 'framer-motion';
-import { Link } from 'react-scroll';
 import { TypingAnimation } from '../components/magicui/typing-animation.tsx';
 import { ParticlesDemo } from '../components/basic-components/particles.tsx';
 import { AnimatedShinyText } from "../components/magicui/animated-shiny-text.tsx";
@@ -12,8 +19,7 @@ import NavigationButton from '../components/basic-components/NavigationButton.js
 import AboutPhotoCollage from '../components/basic-components/AboutPhotoCollage.jsx';
 import PingPongGame from '../components/basic-components/PingPongGame.jsx';
 import PublicationCard from '../components/basic-components/PublicationCard.jsx';
-//import {MarqueeDemo} from './components/basic-components/marquee-components.tsx'
-//import MediumButton from './components/basic-components/medium-button.jsx';
+import ContactSection from '../components/basic-components/ContactSection.jsx';
 
 function Home() {
   const navigate = useNavigate();
@@ -23,12 +29,13 @@ function Home() {
   return (
     <div className="bg-gray-900 text-white min-h-screen flex flex-col">
       {/* Hero Section */}
-      <header className="h-screen flex items-center justify-center relative overflow-hidden">
+      <header className="min-h-screen py-16 px-4 flex items-center justify-center relative overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
           <img
             src="images/colorful_bg.jpg"
-            alt="Background"
+            alt=""
+            aria-hidden="true"
             className="w-full h-full object-cover opacity-100"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-gray-900/70 to-gray-900/90" />
@@ -44,9 +51,13 @@ function Home() {
             initial={{ scale: 0.5, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="w-48 h-48 md:w-96 md:h-96 mx-auto mb-8 rounded-full overflow-hidden border-4 border-purple-500/30 shadow-lg shadow-purple-500/20 relative"
+            className="w-48 h-48 md:w-80 md:h-80 mx-auto mb-8 rounded-full overflow-hidden border-4 border-purple-500/30 shadow-lg shadow-purple-500/20 relative"
           >
-            <img src="images/image_profile.jpeg" alt="Profile" />
+            <img
+              src="images/image_profile.jpeg"
+              alt="İbrahim Sezer"
+              className="w-full h-full object-cover"
+            />
             <div className="absolute inset-0 bg-gradient-to-t from-blue-900/20 to-transparent" />
           </motion.div>
           <h1 className="text-5xl md:text-7xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-600">
@@ -61,21 +72,31 @@ function Home() {
           >
             Computer Engineer & AI Enthusiast
           </TypingAnimation>
-          <div className="flex gap-4 justify-center">
-            <SocialLink href="https://github.com/ibrahimsezer" icon={<FaGithub />} />
-            <SocialLink href="https://www.linkedin.com/in/ibrahim-sezer" icon={<FaLinkedin />} />
-            <SocialLink href="mailto:ibrahimsezer.ceng@gmail.com" icon={<FaEnvelope />} />
-            <SocialLink href="https://medium.com/@ibrahimsezer" icon={<FaMedium />} />
-            <SocialLink href="https://dev.to/ibrahimsezer" icon={<FaDev />} />
-
+          <div className="flex gap-5 justify-center">
+            <SocialLink href="https://github.com/ibrahimsezer" label="GitHub Profile" icon={<FaGithub />} />
+            <SocialLink href="https://www.linkedin.com/in/ibrahim-sezer" label="LinkedIn Profile" icon={<FaLinkedin />} />
+            <SocialLink href="mailto:ibrahimsezer.ceng@gmail.com" label="Send Email" icon={<FaEnvelope />} />
+            <SocialLink href="https://medium.com/@ibrahimsezer" label="Medium Articles" icon={<FaMedium />} />
+            <SocialLink href="https://dev.to/ibrahimsezer" label="Dev.to Profile" icon={<FaDev />} />
           </div>
 
-          <div className="flex gap-4 justify-center">
-            <div style={{ padding: "30px" }}>
-              <button onClick={goToBlog}>
-                <AnimatedShinyText>Go to Blog</AnimatedShinyText>
-              </button>
-            </div>
+          <div className="flex flex-wrap items-center gap-4 justify-center my-7">
+            <button
+              type="button"
+              onClick={goToBlog}
+              className="px-5 py-2.5 rounded-full bg-gray-800/80 hover:bg-gray-700/80 border border-white/10 hover:border-purple-400/40 transition-all backdrop-blur-sm"
+            >
+              <AnimatedShinyText>Code Snippets</AnimatedShinyText>
+            </button>
+            <a
+              href="cv/ibrahimsezer_cv.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-blue-500/20 to-purple-600/25 hover:from-blue-500/35 hover:to-purple-600/40 border border-purple-400/40 hover:border-purple-300/70 text-gray-100 text-sm font-medium transition-all backdrop-blur-sm shadow-lg shadow-purple-500/10"
+            >
+              <FaFilePdf className="w-4 h-4 text-purple-300" />
+              <span>View CV (PDF)</span>
+            </a>
           </div>
 
           <StarButton></StarButton>
@@ -85,11 +106,11 @@ function Home() {
       {/* About Section */}
       <Section id="about" title="About Me">
         <div className="max-w-3xl mx-auto text-gray-300">
-          <p className="mb-4">
-            I am a computer engineer with a passion for developing innovative ideas and products using generative artificial intelligence.
-            I am currently working on TÜBİTAK projects involving deep learning and machine learning, and also developing mobile applications with Flutter. </p>
-          <p className="mb-12">
-            As a Creator, I produce visual content using artificial intelligence, exploring the intersection of technology and creativity.
+          <p className="mb-4 leading-relaxed">
+            I am a Computer Engineer and M.Sc. candidate at Bursa Technical University, researching genetic algorithms and optimization problems. Previously, I served as a Reserve Engineer Officer at the Ministry of National Defense (MSB) and worked as a TÜBİTAK Project Research Assistant developing deep learning models for GNSS-based earthquake prediction.
+          </p>
+          <p className="mb-12 leading-relaxed">
+            I build cross-platform mobile applications with Flutter, full-stack web solutions with React, Node.js, and .NET, and explore the intersection of generative artificial intelligence and creativity.
           </p>
 
           <AboutPhotoCollage />
@@ -205,8 +226,8 @@ function Home() {
               "Mobile (Playstore Closed Beta)"
             ]}
             link="https://ibrahimsezer.github.io/kok-bulmaca-web/index.html"
+            repoLink="https://github.com/ibrahimsezer/kok-bulmaca-web"
             image="https://raw.githubusercontent.com/ibrahimsezer/kok-bulmaca-web/refs/heads/main/showcase/icon_512x512.png"
-            className="h-48"
           />
           <ProjectCard
             title="Secure File Transfer"
@@ -221,24 +242,24 @@ function Home() {
               "Zero-Knowledge",
             ]}
             link="https://file-tranfer-web-interface.onrender.com/"
+            repoLink="https://github.com/ibrahimsezer/file_tranfer_web_interface"
             image="images/projects/filetransfer.webp"
-            className="h-48"
           />
           <ProjectCard
             title="Chess Warmup"
             description="A chess coordinates memorization app with blinding and timed modes to improve your chess skills."
             tags={["React", "Tailwindcss", "Node.js", "Chess", "Generative AI"]}
             link="https://chesswarmup.netlify.app/"
+            repoLink="https://github.com/ibrahimsezer/chess-warmup"
             image="images/projects/chesswarmup.webp"
-            className="h-48"
           />
           <ProjectCard
             title="CS2 Leaderboard"
             description="A leaderboard for Counter-Strike 2, showcasing player statistics and achievements."
             tags={["Python", "Github Pages", "Github Actions", "Steam Web API"]}
             link="https://ibrahimsezer.github.io/cs2-leaderboard/"
+            repoLink="https://github.com/ibrahimsezer/cs2-leaderboard"
             image="images/projects/cs2leaderboard.webp"
-            className="h-48"
           />
           <ProjectCard
             title="Triumphus"
@@ -253,8 +274,9 @@ function Home() {
               "Glassmorphism UI",
             ]}
             link="https://github.com/ibrahimsezer/triumphus-release/releases/download/v1.0.0/triumphus.apk"
+            linkLabel="Download APK"
+            repoLink="https://github.com/ibrahimsezer/triumphus-release"
             image="https://github.com/ibrahimsezer/triumphus-release/blob/main/logo.png?raw=true"
-            className="h-48"
           />
           <ProjectCard
             title="Ezan Vakti"
@@ -262,23 +284,22 @@ function Home() {
             tags={["React", "Next.js", "Tailwindcss", "Generative AI"]}
             link="https://ezannamaz.netlify.app"
             image="images/projects/ezannamaz.webp"
-            className="h-48"
           />
           <ProjectCard
             title="Sezar Bot"
             description="Multipurpose Discord bot with Music, Chat and Tools."
             tags={["Python", "Wispbyte Server", "Docker", "Token/API", "SQLite"]}
             link="https://discord.com/oauth2/authorize?client_id=1369772830937317437"
+            linkLabel="Invite Bot"
+            repoLink="https://github.com/ibrahimsezer/discord_sezar_bot"
             image="images/projects/discordbot.webp"
-            className="h-48"
           />
           <ProjectCard
             title="Seezme"
             description="A feature-rich voice and chat messaging application developed in Flutter with real-time communication capabilities."
             tags={["Flutter", "Provider", "Firebase", "Webrtc Module", "UI/UX Design"]}
-            link="https://github.com/ibrahimsezer/Seezme"
+            repoLink="https://github.com/ibrahimsezer/Seezme"
             image="images/projects/seezme.webp"
-            className="h-48"
           />
         </div>
       </Section>
@@ -311,26 +332,13 @@ function Home() {
           />
         </div>
       </Section>
-      {/* Medium Articles Section */}
-
-      {/* <Section id="medium-articles" title="My Latest Medium Articles">
-          <MarqueeDemo></MarqueeDemo>
-        <div className="my-5 mt-8 flex justify-center">
-          <MediumButton href="https://medium.com/@ibrahimsezer" />
-        </div>
-  
-        </Section> */}
       {/* Contact Section */}
-
-      <Section id="contact" title="">
-
+      <Section id="contact" title="Get In Touch">
+        <ContactSection />
       </Section>
       <ParticlesDemo />
       {/* Navigation */}
-      <div className="fixed bottom-8 
-                left-[10px] right-[10px] 
-                md:left-1/2 md:-translate-x-1/2 md:right-auto 
-                z-50">
+      <div className="fixed bottom-4 sm:bottom-6 left-3 right-3 md:left-1/2 md:-translate-x-1/2 md:right-auto z-50">
         <NavigationButton />
       </div>
     </div>
@@ -342,11 +350,13 @@ export default Home;
 
 
 // Helper Components
-const SocialLink = ({ href, icon }) => (
+const SocialLink = ({ href, label, icon }) => (
   <motion.a
     href={href}
     target="_blank"
     rel="noopener noreferrer"
+    aria-label={label}
+    title={label}
     className="text-2xl text-gray-400 hover:text-white transition-colors"
     whileHover={{ scale: 1.1 }}
     whileTap={{ scale: 0.95 }}
@@ -369,7 +379,9 @@ const Section = ({ id, title, children }) => {
         animate={inView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.6 }}
       >
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">{title}</h2>
+        {title && (
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">{title}</h2>
+        )}
         {children}
       </motion.div>
     </section>
@@ -377,48 +389,79 @@ const Section = ({ id, title, children }) => {
 };
 
 
-const ProjectCard = ({ title, description, tags, link, image, className }) => (
-  <motion.a
-    href={link}
-    target="_blank"
-    rel="noopener noreferrer"
-    whileHover={{ scale: 1.02 }}
-    className="block bg-gray-800 rounded-lg hover:bg-gray-700 transition-colors overflow-hidden"
-  >
-    <div className="aspect-square relative">
-      <img
-        src={image}
-        alt={title}
-        className="w-full h-full object-cover"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-gray-900/80 to-transparent" />
-    </div>
-    <div className="p-6">
-      <h3 className="text-xl font-semibold mb-2">{title}</h3>
-      <p className="text-gray-300 mb-4">{description}</p>
-      <div className="flex flex-wrap gap-2">
-        {tags.map((tag, index) => (
-          <span key={index} className="px-3 py-1 bg-gray-700 rounded-full text-sm">
-            {tag}
-          </span>
-        ))}
-      </div>
-    </div>
-  </motion.a>
-);
+const ProjectCard = ({ title, description, tags, link, linkLabel = 'Live Demo', repoLink, image }) => {
+  const primaryHref = link || repoLink;
 
-const NavItem = ({ to, label }) => (
-  <li>
-    <Link
-      to={to}
-      smooth={true}
-      duration={500}
-      className="text-gray-400 hover:text-white cursor-pointer transition-colors"
+  return (
+    <motion.article
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.2 }}
+      className="flex flex-col h-full bg-gray-800 rounded-xl border border-white/5 hover:border-purple-500/35 hover:bg-gray-800/90 transition-colors overflow-hidden shadow-lg"
     >
-      {label}
-    </Link>
-  </li>
-);
+      <a
+        href={primaryHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Open ${title}`}
+        className="block aspect-square relative overflow-hidden group"
+      >
+        <img
+          src={image}
+          alt={title}
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-gray-900/80 to-transparent" />
+      </a>
+      <div className="p-6 flex flex-col flex-1">
+        <h3 className="text-xl font-semibold mb-2 text-white">
+          <a
+            href={primaryHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-blue-300 transition-colors"
+          >
+            {title}
+          </a>
+        </h3>
+        <p className="text-gray-300 text-sm leading-relaxed mb-4 flex-1">{description}</p>
+        <div className="flex flex-wrap gap-1.5 mb-5">
+          {tags.map((tag, index) => (
+            <span key={index} className="px-2.5 py-0.5 bg-gray-700/80 rounded-full text-xs text-gray-200">
+              {tag}
+            </span>
+          ))}
+        </div>
+        <div className="flex items-center gap-2.5 pt-3 border-t border-white/10 mt-auto">
+          {link && (
+            <a
+              href={link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-gradient-to-r from-blue-500/20 to-purple-600/25 hover:from-blue-500/35 hover:to-purple-600/40 border border-purple-400/30 text-blue-200 hover:text-white text-xs sm:text-sm font-medium transition-colors"
+            >
+              <span>{linkLabel}</span>
+              <FaExternalLinkAlt className="w-3 h-3" />
+            </a>
+          )}
+          {repoLink && (
+            <a
+              href={repoLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${title} GitHub repository`}
+              className={`${link ? '' : 'flex-1'} inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-gray-700/70 hover:bg-gray-700 border border-white/10 text-gray-200 hover:text-white text-xs sm:text-sm font-medium transition-colors`}
+            >
+              <FaGithub className="w-3.5 h-3.5" />
+              <span>GitHub</span>
+            </a>
+          )}
+        </div>
+      </div>
+    </motion.article>
+  );
+};
 
 const WorkHistoryItem = ({ company, position, duration, description }) => (
   <motion.div
@@ -439,36 +482,59 @@ const WorkHistoryItem = ({ company, position, duration, description }) => (
   </motion.div>
 );
 
-const ToolCard = ({ icon, title, description, color, skills }) => (
-  <motion.div
-    whileHover={{ scale: 1.02 }}
-    className="relative group"
-  >
-    <div className="bg-gray-800 rounded-xl p-6 relative z-10 h-full">
-      <div className="flex flex-col items-center text-center">
-        <div className={`text-${color}-400 mb-4 transition-colors duration-300 group-hover:text-${color}-300`}>
-          {icon}
-        </div>
-        <h3 className="text-xl font-semibold mb-2 text-white">{title}</h3>
-        <p className="text-gray-400 text-sm mb-4">{description}</p>
-        <div className="flex flex-wrap gap-2 justify-center">
-          {skills.map((skill, index) => (
-            <span
-              key={index}
-              className={`text-xs px-2 py-1 rounded-full bg-gray-700/50 text-gray-300`}
-            >
-              {skill}
-            </span>
-          ))}
+const TOOL_COLOR_STYLES = {
+  cyan: {
+    icon: 'text-cyan-400 group-hover:text-cyan-300',
+    glow: 'rgba(34, 211, 238, 0.25)',
+  },
+  purple: {
+    icon: 'text-purple-400 group-hover:text-purple-300',
+    glow: 'rgba(192, 132, 252, 0.25)',
+  },
+  orange: {
+    icon: 'text-orange-400 group-hover:text-orange-300',
+    glow: 'rgba(251, 146, 60, 0.25)',
+  },
+  red: {
+    icon: 'text-red-400 group-hover:text-red-300',
+    glow: 'rgba(248, 113, 113, 0.25)',
+  },
+};
+
+const ToolCard = ({ icon, title, description, color, skills }) => {
+  const colorStyle = TOOL_COLOR_STYLES[color] || TOOL_COLOR_STYLES.purple;
+
+  return (
+    <motion.div
+      whileHover={{ scale: 1.02 }}
+      className="relative group"
+    >
+      <div className="bg-gray-800 rounded-xl p-6 relative z-10 h-full border border-white/5 group-hover:border-white/15 transition-colors">
+        <div className="flex flex-col items-center text-center">
+          <div className={`${colorStyle.icon} mb-4 transition-colors duration-300`}>
+            {icon}
+          </div>
+          <h3 className="text-xl font-semibold mb-2 text-white">{title}</h3>
+          <p className="text-gray-400 text-sm mb-4">{description}</p>
+          <div className="flex flex-wrap gap-2 justify-center">
+            {skills.map((skill, index) => (
+              <span
+                key={index}
+                className="text-xs px-2 py-1 rounded-full bg-gray-700/50 text-gray-300"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
-    </div>
-    <motion.div
-      className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-xl -z-10"
-      style={{
-        background: `radial-gradient(circle, ${color}30 0%, transparent 70%)`,
-        transform: 'scale(1.1)',
-      }}
-    />
-  </motion.div>
-);
+      <motion.div
+        className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-xl -z-10"
+        style={{
+          background: `radial-gradient(circle, ${colorStyle.glow} 0%, transparent 70%)`,
+          transform: 'scale(1.1)',
+        }}
+      />
+    </motion.div>
+  );
+};

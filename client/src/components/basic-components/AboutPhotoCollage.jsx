@@ -120,6 +120,8 @@ const CollageTile = ({ item }) => {
         <motion.img
           src={item.src}
           alt={item.alt}
+          loading="lazy"
+          decoding="async"
           onError={() => setHasError(true)}
           animate={item.kenBurns}
           transition={{
