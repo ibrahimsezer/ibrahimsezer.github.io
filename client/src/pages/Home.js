@@ -225,7 +225,7 @@ function Home() {
             ]}
             link="https://ibrahimsezer.github.io/kok-bulmaca-web/index.html"
             repoLink="https://github.com/ibrahimsezer/kok-bulmaca-web"
-            image="https://raw.githubusercontent.com/ibrahimsezer/kok-bulmaca-web/refs/heads/main/showcase/icon_512x512.png"
+            image="images/projects/rootword.webp"
           />
           <ProjectCard
             title="Secure File Transfer"
@@ -274,7 +274,7 @@ function Home() {
             link="https://github.com/ibrahimsezer/triumphus-release/releases/download/v1.0.0/triumphus.apk"
             linkLabel="Download APK"
             repoLink="https://github.com/ibrahimsezer/triumphus-release"
-            image="https://github.com/ibrahimsezer/triumphus-release/blob/main/logo.png?raw=true"
+            image="images/projects/triumphus.webp"
           />
           <ProjectCard
             title="Ezan Vakti"
