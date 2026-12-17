@@ -106,7 +106,7 @@ function Home() {
       <Section id="about" title="About Me">
         <div className="max-w-3xl mx-auto text-gray-300">
           <p className="mb-4 leading-relaxed">
-            I am a Computer Engineer and M.Sc. candidate at Bursa Technical University, researching genetic algorithms and optimization problems. Previously, I served as a Reserve Engineer Officer at the Ministry of National Defense (MSB) and worked as a TÜBİTAK Project Research Assistant developing deep learning models for GNSS-based earthquake prediction.
+            I am a Computer Engineer and M.Sc. candidate at Bursa Technical University, researching genetic algorithms and optimization problems. I was worked as a TÜBİTAK Project Research Assistant developing deep learning models for GNSS-based earthquake prediction.
           </p>
           <p className="mb-12 leading-relaxed">
             I build cross-platform mobile applications with Flutter, full-stack web solutions with React, Node.js, and .NET, and explore the intersection of generative artificial intelligence and creativity.
